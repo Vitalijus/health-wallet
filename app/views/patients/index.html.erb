@@ -5,6 +5,10 @@
     Showing <%= @patients.count %> of <%= @total_count %> patients
   </div>
 
+  <div class="upload-btn">
+    <%= link_to "Upload file", root_url, class: "btn btn-primary" %>
+  </div>
+
   <table class="patients-table">
     <thead>
       <tr>
