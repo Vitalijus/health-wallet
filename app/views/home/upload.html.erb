@@ -1,1 +1,19 @@
-Upload page
+<div class="patients-container">
+  <h1>Upload file</h1>
+
+  <div class="patients-summary">
+    Assessments
+  </div>
+
+  <%= form_with url: upload_path, method: :post, multipart: true, local: true do |f| %>
+    <div>
+      <%= f.label :file, "Upload .txt file" %><br>
+      <%= f.file_field :file, accept: ".txt", required: true %>
+    </div>
+
+    <div style="margin-top: 10px;">
+      <%= f.submit "Submit", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+</div>
