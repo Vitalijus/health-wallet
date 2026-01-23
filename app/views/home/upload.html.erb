@@ -3,6 +3,7 @@
 
   <div class="patients-summary">
     Assessments
+    <%= @file_parser.inspect %>
   </div>
 
   <%= form_with url: upload_path, method: :post, multipart: true, local: true do |f| %>

@@ -57,6 +57,9 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Debug tool
+  gem 'pry', '~> 0.15.0'
 end
 
 group :test do

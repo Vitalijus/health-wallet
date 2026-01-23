@@ -1,9 +1,32 @@
+<% if flash[:alert] %>
+  <div class="flash flash-alert">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<% if flash[:notice] %>
+  <div class="flash flash-notice">
+    <%= flash[:notice] %>
+  </div>
+<% end %>
+
 <div class="patients-container">
   <h1>Patients</h1>
 
   <div class="patients-summary">
     Showing <%= @patients.count %> of <%= @total_count %> patients
   </div>
+
+  <%= form_with url: upload_path, method: :post, multipart: true, local: true do |f| %>
+    <div>
+      <%= f.label :file, "Upload .txt file" %><br>
+      <%= f.file_field :file, accept: ".txt" %>
+    </div>
+
+    <div style="margin-top: 10px;">
+      <%= f.submit "Submit", class: "btn btn-primary" %>
+    </div>
+  <% end %>
 
   <div class="upload-btn">
     <%= link_to "Upload file", upload_path, class: "btn btn-primary" %>
