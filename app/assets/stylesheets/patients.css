@@ -413,3 +413,8 @@
   margin-bottom: var(--spacing-lg);
   font-size: 14px;
 }
+
+/* Upload Button */
+.upload-btn {
+  margin-bottom: 20px;
+}
