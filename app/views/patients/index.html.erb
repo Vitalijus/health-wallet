@@ -1,13 +1,13 @@
-<% if flash[:alert] %>
-  <div class="flash flash-alert">
-    <%= flash[:alert] %>
-  </div>
-<% end %>
-
 <% if flash[:notice] %>
   <div class="flash flash-notice">
     <%= flash[:notice] %>
   </div>
+<% end %>
+
+<% if flash[:alert] %>
+  <% Array(flash[:alert]).each do |msg| %>
+    <div class="flash flash-alert"><%= msg %></div>
+  <% end %>
 <% end %>
 
 <div class="patients-container">
@@ -20,7 +20,7 @@
   <%= form_with url: upload_path, method: :post, multipart: true, local: true do |f| %>
     <div>
       <%= f.label :file, "Upload .txt file" %><br>
-      <%= f.file_field :file, accept: ".txt" %>
+      <%= f.file_field :file %>
     </div>
 
     <div style="margin-top: 10px;">

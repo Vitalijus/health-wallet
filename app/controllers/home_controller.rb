@@ -1,25 +1,22 @@
+require_relative "../services/parser/file_parser"
+
 class HomeController < ApplicationController
   def index
   end
 
   def upload
-    uploaded_file = params[:file]
+    parser = Parser::FileParser.new(file: params[:file])
+    if parser.file_is_valid?
+      # FileParserJob.perform_later(file_content)
 
-    if uploaded_file
-      file_content = uploaded_file.read
-      file_parser = FileParserJob.perform_later(file_content)
-
-      if file_parser
-        flash[:notice] = "Thank you. File is uploaded."
-        return redirect_to patients_path
-      else
-        flash[:notice] = "Error message."
-        return redirect_to patients_path
-      end
+      flash[:notice] = "Thank you. File is uploaded."
     else
-      flash[:alert] = "File is missing. Please upload a file."
-      return redirect_to patients_path
+      parser.errors.each do |error_message|
+        flash[:alert] ||= []
+        flash[:alert] << error_message
+      end
     end
 
+    redirect_to patients_path
   end
 end
