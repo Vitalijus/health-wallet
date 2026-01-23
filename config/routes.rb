@@ -1,4 +1,9 @@
+require "sidekiq/web"
+
 Rails.application.routes.draw do
+  # http://localhost:3000/sidekiq/
+  mount Sidekiq::Web => "/sidekiq"
+
   post "upload", to: "home#upload"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

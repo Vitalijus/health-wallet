@@ -1,5 +1,3 @@
-require_relative "../services/parser/file_parser"
-
 class HomeController < ApplicationController
   def index
   end
@@ -9,9 +7,9 @@ class HomeController < ApplicationController
 
     if uploaded_file
       file_content = uploaded_file.read
-      file_parser = Parser::FileParser.new(content: file_content)
+      file_parser = FileParserJob.perform_later(file_content)
 
-      if file_parser.parse_content
+      if file_parser
         flash[:notice] = "Thank you. File is uploaded."
         return redirect_to patients_path
       else
