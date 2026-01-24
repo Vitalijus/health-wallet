@@ -404,6 +404,14 @@
   border-top: 1px solid var(--color-border);
 }
 
+.patients-file-upload {
+  margin-bottom: 20px;
+}
+
+.patients-file-upload label {
+  font-size: 12px;
+}
+
 /* Flash Messages */
 .flash {
   padding: 12px 16px;

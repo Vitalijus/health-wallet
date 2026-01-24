@@ -17,16 +17,18 @@
     Showing <%= @patients.count %> of <%= @total_count %> patients
   </div>
 
-  <%= form_with url: upload_path, method: :post, multipart: true, local: true do |f| %>
-    <div>
-      <%= f.label :file, "Upload .txt file" %><br>
-      <%= f.file_field :file %>
-    </div>
+  <div class="patients-file-upload">
+    <%= form_with url: upload_path, method: :post, multipart: true, local: true do |f| %>
+      <div>
+        <%= f.label :file, "Upload .txt file" %><br>
+        <%= f.file_field :file %>
+      </div>
 
-    <div style="margin-top: 10px;">
-      <%= f.submit "Submit", class: "btn btn-primary" %>
-    </div>
-  <% end %>
+      <div style="margin-top: 10px;">
+        <%= f.submit "Submit", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
 
   <table class="patients-table">
     <thead>
