@@ -9,7 +9,6 @@ class HomeController < ApplicationController
     parser = Parser::FileParser.new(file: uploaded_file)
 
     if parser.file_is_valid?
-      # FileParserJob.perform_later(params[:file].read)
       uploaded_file.rewind # rewind so it can be read again later
       file_content = uploaded_file.read
       FileParserJob.perform_later(file_content)

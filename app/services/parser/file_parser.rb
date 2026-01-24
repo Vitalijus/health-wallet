@@ -47,6 +47,15 @@ module Parser
 
     private
 
+    # SAFE FILE READ (ENCODING-PROOF)
+    # for special characters like % or celsius symbol
+    def read_file_safely
+      raw = @file.read
+      raw.force_encoding("UTF-8").encode("UTF-8", invalid: :replace, undef: :replace, replace: "")
+    ensure
+      @file.rewind if @file.respond_to?(:rewind)
+    end
+
     # Parse txt file to get an array of hashes:
     # [{:name=>"John Doe", :birthdate=>"1985-03-15", :gender=>"M", :reference=>"REF-2024-003",
     # :observations=>[{:code=>"2093-3", :value=>190.0, :unit=>"mg/dL"}]}]
