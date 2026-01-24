@@ -71,3 +71,6 @@ group :test do
 end
 
 gem "mongoid"
+
+# Backround jobs
+gem "sidekiq"

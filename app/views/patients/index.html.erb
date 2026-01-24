@@ -1,13 +1,13 @@
-<% if flash[:alert] %>
-  <div class="flash flash-alert">
-    <%= flash[:alert] %>
-  </div>
-<% end %>
-
 <% if flash[:notice] %>
   <div class="flash flash-notice">
     <%= flash[:notice] %>
   </div>
+<% end %>
+
+<% if flash[:alert] %>
+  <% Array(flash[:alert]).each do |msg| %>
+    <div class="flash flash-alert"><%= msg %></div>
+  <% end %>
 <% end %>
 
 <div class="patients-container">
@@ -17,19 +17,17 @@
     Showing <%= @patients.count %> of <%= @total_count %> patients
   </div>
 
-  <%= form_with url: upload_path, method: :post, multipart: true, local: true do |f| %>
-    <div>
-      <%= f.label :file, "Upload .txt file" %><br>
-      <%= f.file_field :file, accept: ".txt" %>
-    </div>
+  <div class="patients-file-upload">
+    <%= form_with url: upload_path, method: :post, multipart: true, local: true do |f| %>
+      <div>
+        <%= f.label :file, "Upload .txt file" %><br>
+        <%= f.file_field :file %>
+      </div>
 
-    <div style="margin-top: 10px;">
-      <%= f.submit "Submit", class: "btn btn-primary" %>
-    </div>
-  <% end %>
-
-  <div class="upload-btn">
-    <%= link_to "Upload file", upload_path, class: "btn btn-primary" %>
+      <div style="margin-top: 10px;">
+        <%= f.submit "Submit", class: "btn btn-primary" %>
+      </div>
+    <% end %>
   </div>
 
   <table class="patients-table">
