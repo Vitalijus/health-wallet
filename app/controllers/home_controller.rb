@@ -12,7 +12,7 @@ class HomeController < ApplicationController
       # FileParserJob.perform_later(params[:file].read)
       uploaded_file.rewind # rewind so it can be read again later
       file_content = uploaded_file.read
-      FileParserJob.perform_now(file_content)
+      FileParserJob.perform_later(file_content)
 
       flash[:notice] = "Thank you. File is uploaded."
     else

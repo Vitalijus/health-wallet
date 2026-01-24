@@ -2,13 +2,42 @@ module Parser
   class FileParser
     attr_reader :errors, :file
 
+    CODE_NAME_MAP = {
+      "8480-6" => "Blood Pressure (Systolic)",
+      "8462-4" => "Blood Pressure (Diastolic)",
+      "8867-4" => "Heart Rate",
+      "8310-5" => "Body Temperature",
+      "9279-1" => "Respiratory Rate",
+      "2708-6" => "Oxygen Saturation",
+      "29463-7" => "Body Weight",
+      "8302-2" => "Body Height",
+      "2339-0" => "Blood Glucose",
+      "2093-3" => "Cholesterol"
+    }.freeze
+
     def initialize(file:)
       @file = file
       @errors = []
     end
 
-    def parse_content
-      parse_txt_to_array(@file)
+    def import_data
+      parse_txt_to_array(@file).each do |patient_data|
+        # 1. Patient: find by name + dob + sex_at_birth, or create
+        patient = Patient.find_or_create_by(name: patient_data[:name], dob: patient_data[:dob], sex_at_birth: format_gender(patient_data[:gender]))
+
+        # 2. Assessment: find by reference within patient, or create
+        assessment = patient.assessments.find_or_create_by(reference: patient_data[:reference])
+
+        # 3. Observations: find by code within assessment, update or create
+        patient_data[:observations].each do |observation|
+          find_observation = assessment.observations.find_or_initialize_by(code: observation[:code])
+          find_observation.value = observation[:value]
+          find_observation.units = observation[:units]
+          find_observation.name = CODE_NAME_MAP[observation[:code]]
+
+          find_observation.save!
+        end
+      end
     end
 
     def file_is_valid?
@@ -44,7 +73,7 @@ module Parser
     def patient_line(parts)
       {
         name: parts[0],
-        birthdate: parts[1],
+        dob: parts[1],
         gender: parts[2],
         reference: parts[3],
         observations: []
@@ -56,7 +85,7 @@ module Parser
       current_patient[:observations] << {
         code: parts[0],
         value: parts[1].to_f,
-        unit: parts[2]
+        units: parts[2]
       }
     end
 

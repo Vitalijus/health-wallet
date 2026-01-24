@@ -5,6 +5,6 @@ class FileParserJob < ApplicationJob
 
   def perform(file_content)
     file = Parser::FileParser.new(file: file_content)
-    file.parse_content
+    file.import_data
   end
 end
