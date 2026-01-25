@@ -21,7 +21,9 @@ module Parser
     end
 
     def import_data
-      parse_txt_to_array(@file).each do |patient_data|
+      content = read_file_safely
+
+      parse_txt_to_array(content).each do |patient_data|
         # 1. Patient: find by name + dob + sex_at_birth, or create
         patient = Patient.find_or_create_by(name: patient_data[:name], dob: patient_data[:dob], sex_at_birth: format_gender(patient_data[:gender]))
 
@@ -50,11 +52,17 @@ module Parser
     # SAFE FILE READ (ENCODING-PROOF)
     # for special characters like % or celsius symbol
     def read_file_safely
-      raw = @file.read
+      raw = if @file.respond_to?(:read)
+              @file.read
+            else
+              @file.to_s
+            end
+
       raw.force_encoding("UTF-8").encode("UTF-8", invalid: :replace, undef: :replace, replace: "")
     ensure
       @file.rewind if @file.respond_to?(:rewind)
     end
+
 
     # Parse txt file to get an array of hashes:
     # [{:name=>"John Doe", :birthdate=>"1985-03-15", :gender=>"M", :reference=>"REF-2024-003",
