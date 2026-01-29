@@ -59,7 +59,7 @@ group :development do
   gem "web-console"
 
   # Debug tool
-  gem 'pry', '~> 0.15.0'
+  gem 'pry', '~> 0.16.0'
 end
 
 group :test do
